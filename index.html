@@ -3,916 +3,127 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>kenndeclouv — Systems Architect & Creative Developer</title>
+    <title>Kenndeclouv™ — Systems Architect & Creative Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Muhammad Ken Izzulhaq (Kenndeclouv™), Systems Architect & Fullstack Developer building high-performance internal dashboards, enterprise systems, and developer tools."
+    />
+    <meta
+      name="keywords"
+      content="Kenndeclouv, Muhammad Ken Izzulhaq, Systems Architect, Fullstack Developer, Laravel Developer, Rust Developer, Kythia, Portfolio, Web Developer Indonesia"
+    />
+    <meta name="author" content="kenndeclouv" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://kenndeclouv.com/" />
 
-    <!-- Google Fonts: Syne (Brutalist Display), Plus Jakarta Sans (Clean Body), JetBrains Mono (Tech Meta) -->
+    <meta name="theme-color" content="#F7F6F2" />
+    <meta name="color-scheme" content="light" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Kenndeclouv™" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kenndeclouv™" />
+    <meta property="og:url" content="https://kenndeclouv.com/" />
+    <meta
+      property="og:title"
+      content="Kenndeclouv™ — Systems Architect & Creative Developer"
+    />
+    <meta
+      property="og:description"
+      content="Sharp admin dashboards and practical systems that cut manual work, keep data straight, and stay fast."
+    />
+    <meta property="og:image" content="https://kenndeclouv.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Kenndeclouv™ — Less Work, More Time, More Accurate."
+    />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://kenndeclouv.com/" />
+    <meta
+      name="twitter:title"
+      content="Kenndeclouv™ — Systems Architect & Creative Developer"
+    />
+    <meta
+      name="twitter:description"
+      content="Sharp admin dashboards and practical systems that cut manual work, keep data straight, and stay fast."
+    />
+    <meta name="twitter:image" content="https://kenndeclouv.com/og-image.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Muhammad Ken Izzulhaq",
+        "alternateName": "Kenndeclouv",
+        "url": "https://kenndeclouv.com/",
+        "jobTitle": "Systems Architect & Fullstack Developer",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Kenndeclouv Tech"
+        },
+        "sameAs": ["https://github.com/kenndeclouv", "https://kythia.moe"]
+      }
+    </script>
+
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/SFPRODISPLAYBOLD.woff2"
+      crossorigin
+    />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
-
-    <link rel="stylesheet" href="assets/fonts/fonts.css" />
-
-    <!-- GSAP & Plugins -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-
-    <style>
-      :root {
-        --bg-milk: #f9f7f0;
-        --bg-milk-dark: #f1efe8;
-        --ink: #111110;
-        --ink-muted: #5c5b57;
-        --border: rgba(17, 17, 16, 0.14);
-        --accent: #e63946; /* Subtle sporty red nod */
-
-        --font-display: "SF Pro Display", sans-serif;
-        --font-body: "Plus Jakarta Sans", sans-serif;
-        --font-mono: "JetBrains Mono", monospace;
-      }
-
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      ::selection {
-        background: var(--ink);
-        color: var(--bg-milk);
-      }
-
-      ::-webkit-scrollbar {
-        display: none;
-      }
-
-      html {
-        background-color: var(--bg-milk);
-        color: var(--ink);
-        font-family: var(--font-body);
-        -webkit-font-smoothing: antialiased;
-        overflow-x: hidden;
-        /* scroll-behavior: smooth; */
-      }
-
-      body {
-        background-color: var(--bg-milk);
-        overflow-x: hidden;
-        cursor: default;
-      }
-
-      /* Subtle organic paper grain overlay */
-      .noise-overlay {
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: 9998;
-        opacity: 0.032;
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-      }
-
-      /* Preloader Curtain */
-      .preloader {
-        position: fixed;
-        inset: 0;
-        background: var(--ink);
-        color: var(--bg-milk);
-        z-index: 10000;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        padding: 2.5rem;
-      }
-
-      .preloader-top {
-        display: flex;
-        justify-content: space-between;
-        font-family: var(--font-mono);
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-      }
-
-      .preloader-counter {
-        font-family: var(--font-display);
-        font-size: clamp(4rem, 12vw, 10rem);
-        font-weight: 800;
-        line-height: 0.9;
-        letter-spacing: -0.04em;
-      }
-
-      /* Custom Playful Cursor */
-      .cursor-follower {
-        position: fixed;
-        top: 0;
-        left: 0;
-        pointer-events: none;
-        z-index: 9999;
-        transform: translate(-50%, -50%);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 14px;
-        height: 14px;
-        border-radius: 999px;
-        background: var(--ink);
-        color: var(--bg-milk);
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        font-weight: 500;
-        letter-spacing: 0.05em;
-        white-space: nowrap;
-        transition:
-          width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-          height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-          background-color 0.3s ease;
-      }
-
-      .cursor-follower.is-active {
-        width: auto;
-        height: 36px;
-        padding: 0 16px;
-        background: var(--accent);
-        color: #fff;
-      }
-
-      @media (pointer: coarse) {
-        .cursor-follower {
-          display: none;
-        }
-      }
-
-      /* Layout Container */
-      .container {
-        width: 100%;
-        max-width: 1440px;
-        margin: 0 auto;
-        padding: 0 clamp(1.25rem, 4vw, 3.5rem);
-      }
-
-      /* Header / Nav */
-      header {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        z-index: 100;
-        padding: 1.5rem 0;
-        mix-blend-mode: difference;
-        color: #f7f6f2;
-      }
-
-      .nav-inner {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
-      .brand-mark {
-        /* font-family: var(--font-display); */
-        /* font-weight: 200; */
-        /* font-size: 1.25rem; */
-        /* letter-spacing: -0.03em; */
-        text-decoration: none;
-        color: inherit;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-family: var(--font-mono);
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-      }
-
-      .brand-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--accent);
-        display: inline-block;
-      }
-
-      .nav-links {
-        display: flex;
-        gap: clamp(1.25rem, 3vw, 2.75rem);
-        align-items: center;
-      }
-
-      .nav-link {
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: inherit;
-        text-decoration: none;
-        position: relative;
-        padding: 4px 0;
-      }
-
-      .nav-link::after {
-        content: "";
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 1px;
-        background: currentColor;
-        transform: scaleX(0);
-        transform-origin: right;
-        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      .nav-link:hover::after {
-        transform: scaleX(1);
-        transform-origin: left;
-      }
-
-      /* Hero Section */
-      .hero {
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        padding-top: clamp(6.5rem, 12vh, 9rem);
-        padding-bottom: 2.5rem;
-        position: relative;
-      }
-
-      .hero-meta-bar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 1rem;
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        color: var(--ink-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        border-bottom: 1px solid var(--border);
-        padding-bottom: 1.25rem;
-      }
-
-      .status-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        color: var(--ink);
-        font-weight: 500;
-      }
-
-      .pulse-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #16a34a;
-        box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5);
-        animation: pulse 2s infinite;
-      }
-
-      @keyframes pulse {
-        0% {
-          box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5);
-        }
-        70% {
-          box-shadow: 0 0 0 8px rgba(22, 163, 74, 0);
-        }
-        100% {
-          box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
-        }
-      }
-
-      .hero-title-wrap {
-        margin: auto 0;
-        padding: 3rem 0;
-      }
-
-      .hero-kicker {
-        font-family: var(--font-mono);
-        font-size: clamp(0.85rem, 1.2vw, 1rem);
-        color: var(--ink-muted);
-        margin-bottom: 1.25rem;
-        display: block;
-      }
-
-      .hero-title {
-        font-family: var(--font-display);
-        font-weight: 800;
-        font-size: clamp(3.1rem, 8.8vw, 8.4rem);
-        line-height: 0.94;
-        letter-spacing: -0.045em;
-        text-transform: uppercase;
-        color: var(--ink);
-      }
-
-      .line-mask {
-        overflow: hidden;
-        display: block;
-        padding-bottom: 0.06em;
-      }
-
-      .line-inner {
-        display: block;
-        transform: translateY(110%);
-      }
-
-      .hero-title .italic-serif {
-        font-weight: 600;
-        color: var(--ink-muted);
-      }
-
-      .hero-bottom {
-        display: grid;
-        grid-template-columns: 1.2fr 1fr;
-        gap: 2rem;
-        align-items: end;
-        border-top: 1px solid var(--border);
-        padding-top: 1.75rem;
-      }
-
-      .hero-desc {
-        font-size: clamp(1.05rem, 1.4vw, 1.25rem);
-        line-height: 1.55;
-        color: var(--ink);
-        max-width: 48ch;
-      }
-
-      .hero-actions {
-        display: flex;
-        justify-content: flex-end;
-        align-items: center;
-        gap: 1.5rem;
-      }
-
-      .magnetic-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.75rem;
-        padding: 1.1rem 2rem;
-        border-radius: 999px;
-        background: var(--ink);
-        color: var(--bg-milk);
-        font-family: var(--font-mono);
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        text-decoration: none;
-        border: 1px solid var(--ink);
-        transition:
-          background 0.3s ease,
-          color 0.3s ease;
-        cursor: pointer;
-      }
-
-      .magnetic-btn:hover {
-        background: transparent;
-        color: var(--ink);
-      }
-
-      .magnetic-btn .arrow {
-        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      .magnetic-btn:hover .arrow {
-        transform: translate(4px, -4px);
-      }
-
-      /* Kinetic Marquee Strip */
-      .marquee-section {
-        border-top: 1px solid var(--border);
-        border-bottom: 1px solid var(--border);
-        padding: 1.4rem 0;
-        background: var(--bg-milk-dark);
-        overflow: hidden;
-        white-space: nowrap;
-        display: flex;
-      }
-
-      .marquee-track {
-        display: flex;
-        align-items: center;
-        gap: 2.5rem;
-        will-change: transform;
-      }
-
-      .marquee-item {
-        font-family: var(--font-display);
-        font-weight: 700;
-        font-size: clamp(1.4rem, 2.6vw, 2.2rem);
-        text-transform: uppercase;
-        letter-spacing: -0.02em;
-        display: inline-flex;
-        align-items: center;
-        gap: 2.5rem;
-        color: var(--ink);
-      }
-
-      .marquee-sep {
-        font-family: var(--font-mono);
-        font-size: 1.1rem;
-        color: var(--accent);
-      }
-
-      /* Section Commons */
-      section.block {
-        padding: clamp(5rem, 11vw, 9.5rem) 0;
-      }
-
-      .section-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        margin-bottom: clamp(3rem, 6vw, 5rem);
-        gap: 1.5rem;
-        flex-wrap: wrap;
-      }
-
-      .section-index {
-        font-family: var(--font-mono);
-        font-size: 0.85rem;
-        color: var(--ink-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        display: block;
-        margin-bottom: 0.75rem;
-      }
-
-      .section-heading {
-        font-family: var(--font-display);
-        font-weight: 800;
-        font-size: clamp(2.4rem, 5.5vw, 5rem);
-        line-height: 0.96;
-        letter-spacing: -0.04em;
-        text-transform: uppercase;
-      }
-
-      /* Selected Works — Brutalist Editorial List (No Bento!) */
-      .works-list {
-        border-top: 1px solid var(--border);
-        position: relative;
-      }
-
-      .work-row {
-        display: grid;
-        grid-template-columns: 80px 1.6fr 1fr auto;
-        align-items: center;
-        gap: 1.5rem;
-        padding: clamp(1.75rem, 3.2vw, 2.75rem) 0.5rem;
-        border-bottom: 1px solid var(--border);
-        text-decoration: none;
-        color: var(--ink);
-        transition:
-          background-color 0.35s ease,
-          padding 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        position: relative;
-      }
-
-      .work-row:hover {
-        background-color: var(--bg-milk-dark);
-        padding-left: 1.5rem;
-        padding-right: 1.5rem;
-      }
-
-      .work-row.is-private {
-        cursor: default;
-      }
-
-      .work-row.is-private:hover .work-arrow {
-        transform: none;
-        color: inherit;
-      }
-
-      .work-num {
-        font-family: var(--font-mono);
-        font-size: 0.9rem;
-        color: var(--ink-muted);
-      }
-
-      .work-title {
-        font-family: var(--font-display);
-        font-weight: 700;
-        font-size: clamp(1.75rem, 3.4vw, 3.1rem);
-        letter-spacing: -0.03em;
-        line-height: 1.05;
-        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      .work-row:hover .work-title {
-        transform: translateX(8px);
-      }
-
-      .work-tags {
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        color: var(--ink-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-      }
-
-      .work-arrow {
-        font-family: var(--font-mono);
-        font-size: 1.35rem;
-        transition:
-          transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-          color 0.3s ease;
-      }
-
-      .work-row:hover .work-arrow {
-        transform: rotate(45deg);
-        color: var(--accent);
-      }
-
-      /* Floating Preview Card on Hover */
-      .work-preview-float {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 340px;
-        height: 220px;
-        pointer-events: none;
-        z-index: 50;
-        border-radius: 12px;
-        overflow: hidden;
-        background: var(--ink);
-        color: var(--bg-milk);
-        padding: 1.5rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        box-shadow: 0 24px 48px rgba(17, 17, 16, 0.18);
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(0.85);
-        transition:
-          opacity 0.3s ease,
-          transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      .work-preview-float.visible {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-      }
-
-      .preview-badge {
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: var(--accent);
-      }
-
-      .preview-summary {
-        font-size: 0.95rem;
-        line-height: 1.45;
-        color: #e5e4df;
-      }
-
-      .preview-metric {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        color: #9e9d97;
-        border-top: 1px solid rgba(255, 255, 255, 0.12);
-        padding-top: 0.75rem;
-      }
-
-      /* About & Philosophy — Asymmetric Editorial Split */
-      .about-grid {
-        display: grid;
-        grid-template-columns: 1fr 1.35fr;
-        gap: clamp(2.5rem, 6vw, 6rem);
-        align-items: start;
-      }
-
-      .about-sticky {
-        position: sticky;
-        top: 7rem;
-      }
-
-      .about-statement {
-        font-family: var(--font-display);
-        font-weight: 700;
-        font-size: clamp(1.6rem, 2.8vw, 2.5rem);
-        line-height: 1.18;
-        letter-spacing: -0.03em;
-        margin-bottom: 1.75rem;
-      }
-
-      .about-body {
-        font-size: 1.08rem;
-        line-height: 1.75;
-        color: var(--ink-muted);
-        display: flex;
-        flex-direction: column;
-        gap: 1.35rem;
-      }
-
-      .about-body strong {
-        color: var(--ink);
-        font-weight: 600;
-      }
-
-      .metrics-strip {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.5rem;
-        margin-top: 3rem;
-        padding-top: 2rem;
-        border-top: 1px solid var(--border);
-      }
-
-      .metric-val {
-        font-family: var(--font-display);
-        font-weight: 800;
-        font-size: clamp(2rem, 3.5vw, 3rem);
-        letter-spacing: -0.04em;
-        line-height: 1;
-        margin-bottom: 0.4rem;
-      }
-
-      .metric-label {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        color: var(--ink-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-      }
-
-      /* Capabilities / Stack — Clean Typographic Rows */
-      .stack-table {
-        border-top: 1px solid var(--border);
-      }
-
-      .stack-row {
-        display: grid;
-        grid-template-columns: 1fr 2fr;
-        gap: 2rem;
-        padding: 2rem 0;
-        border-bottom: 1px solid var(--border);
-        align-items: baseline;
-      }
-
-      .stack-cat {
-        font-family: var(--font-mono);
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: var(--ink-muted);
-      }
-
-      .stack-items {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.65rem 1.25rem;
-        font-family: var(--font-display);
-        font-weight: 700;
-        font-size: clamp(1.25rem, 2.2vw, 1.85rem);
-        letter-spacing: -0.02em;
-      }
-
-      .stack-pill {
-        display: inline-block;
-        transition:
-          transform 0.25s ease,
-          color 0.25s ease;
-      }
-
-      .stack-pill:hover {
-        transform: translateY(-3px);
-        color: var(--accent);
-      }
-
-      /* Contact / Brutalist Footer */
-      .footer-block {
-        border-top: 1px solid var(--border);
-        padding-top: clamp(5rem, 10vw, 8rem);
-        padding-bottom: 3rem;
-        background: var(--bg-milk-dark);
-      }
-
-      .cta-label {
-        font-family: var(--font-mono);
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--ink-muted);
-        margin-bottom: 1.5rem;
-        display: block;
-      }
-
-      .cta-massive {
-        font-family: var(--font-display);
-        font-weight: 800;
-        font-size: clamp(2.8rem, 8.5vw, 8rem);
-        line-height: 0.92;
-        letter-spacing: -0.045em;
-        text-transform: uppercase;
-        color: var(--ink);
-        text-decoration: none;
-        display: inline-block;
-        margin-bottom: 3rem;
-        transition: color 0.3s ease;
-        cursor: pointer;
-      }
-
-      .cta-massive:hover {
-        color: var(--accent);
-      }
-
-      .footer-bottom {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 1.5rem;
-        padding-top: 2rem;
-        border-top: 1px solid var(--border);
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        color: var(--ink-muted);
-      }
-
-      .social-links {
-        display: flex;
-        gap: 1.75rem;
-        flex-wrap: wrap;
-      }
-
-      .social-links a {
-        color: var(--ink);
-        text-decoration: none;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        transition: color 0.25s ease;
-      }
-
-      .social-links a:hover {
-        color: var(--accent);
-      }
-
-      /* Responsive Tweaks */
-      @media (max-width: 900px) {
-        .hero-bottom,
-        .about-grid,
-        .stack-row {
-          grid-template-columns: 1fr;
-        }
-        .hero-actions {
-          justify-content: flex-start;
-        }
-        .work-row {
-          grid-template-columns: 45px 1fr auto;
-        }
-        .work-tags {
-          display: none;
-        }
-        .about-sticky {
-          position: static;
-        }
-        .work-preview-float {
-          display: none !important;
-        }
-      }
-
-      /* ===== WOW LAYER ===== */
-      .progress {
-        display: none;
-        position: fixed;
-        top: 0;
-        left: 0;
-        height: 3px;
-        width: 100%;
-        background: var(--accent);
-        transform: scaleX(0);
-        transform-origin: left;
-        z-index: 10001;
-        pointer-events: none;
-      }
-      .char {
-        display: inline-block;
-        will-change: transform;
-      }
-      .word {
-        display: inline-block;
-        opacity: 0.14;
-      }
-      .work-row {
-        isolation: isolate;
-        overflow: hidden;
-      }
-      .work-row::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: var(--ink);
-        transform: scaleY(0);
-        transform-origin: bottom;
-        transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-        z-index: -1;
-      }
-      .work-row:hover::before {
-        transform: scaleY(1);
-        transform-origin: top;
-      }
-      .work-row:hover {
-        background-color: transparent;
-        color: var(--bg-milk);
-      }
-      .work-row:hover .work-num,
-      .work-row:hover .work-tags {
-        color: #bdbcb6;
-      }
-      .footer-block {
-        overflow: hidden;
-      }
-      .mega {
-        font-family: var(--font-display);
-        font-weight: 800;
-        font-size: clamp(5rem, 21vw, 23rem);
-        line-height: 0.8;
-        letter-spacing: -0.05em;
-        text-transform: uppercase;
-        white-space: nowrap;
-        color: transparent;
-        -webkit-text-stroke: 1.5px var(--ink);
-        margin: 0 0 3rem;
-        transition: color 0.5s ease;
-        will-change: transform;
-        user-select: none;
-      }
-      .mega:hover {
-        color: var(--ink);
-      }
-      /* ===== FOOTER v2 ===== */
-      .foot-meta {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-        gap: 1.5rem;
-        border-top: 1px solid var(--border);
-        padding-top: 1.75rem;
-        margin-bottom: 3rem;
-      }
-      .fm-k {
-        display: block;
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: var(--ink-muted);
-        margin-bottom: 0.55rem;
-      }
-      .fm-v {
-        display: block;
-        font-family: var(--font-display);
-        font-weight: 700;
-        font-size: clamp(1rem, 1.5vw, 1.3rem);
-        line-height: 1.25;
-        letter-spacing: -0.01em;
-      }
-      .mega-wrap {
-        width: 100%;
-        padding: clamp(2rem, 5vw, 4rem) clamp(0.5rem, 1.2vw, 1.25rem) 0;
-        overflow: hidden;
-      }
-      .mega {
-        display: inline-block;
-        margin: 0;
-        line-height: 0.86;
-        padding-top: 0.04em;
-        will-change: auto;
-      }
-      .mega:hover {
-        color: transparent;
-      }
-      .mchar {
-        display: inline-block;
-        transition: color 0.35s ease;
-      }
-      .mchar:hover {
-        color: var(--ink);
-      }
-      .loop-clone {
-        overflow: hidden;
-      }
-    </style>
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+      defer
+    ></script>
+    <script
+      src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"
+      defer
+    ></script>
+
+    <style>@font-face{font-family:"SF Pro Display";src:url("assets/fonts/SFPRODISPLAYULTRALIGHTITALIC.woff2")format("woff2");font-weight:200;font-style:italic;font-display:swap} @font-face{font-family:"SF Pro Display";src:url("assets/fonts/SFPRODISPLAYTHINITALIC.woff2")format("woff2");font-weight:100;font-style:italic;font-display:swap} @font-face{font-family:"SF Pro Display";src:url("assets/fonts/SFPRODISPLAYLIGHTITALIC.woff2")format("woff2");font-weight:300;font-style:italic;font-display:swap} @font-face{font-family:"SF Pro Display";src:url("assets/fonts/SFPRODISPLAYREGULAR.woff2")format("woff2");font-weight:400;font-style:normal;font-display:swap} @font-face{font-family:"SF Pro Display";src:url("assets/fonts/SFPRODISPLAYMEDIUM.woff2")format("woff2");font-weight:500;font-style:normal;font-display:swap} @font-face{font-family:"SF Pro Display";src:url("assets/fonts/SFPRODISPLAYSEMIBOLDITALIC.woff2")format("woff2");font-weight:600;font-style:italic;font-display:swap} @font-face{font-family:"SF Pro Display";src:url("assets/fonts/SFPRODISPLAYBOLD.woff2")format("woff2");font-weight:700;font-style:normal;font-display:swap} @font-face{font-family:"SF Pro Display";src:url("assets/fonts/SFPRODISPLAYHEAVYITALIC.woff2")format("woff2");font-weight:800;font-style:italic;font-display:swap} @font-face{font-family:"SF Pro Display";src:url("assets/fonts/SFPRODISPLAYBLACKITALIC.woff2")format("woff2");font-weight:900;font-style:italic;font-display:swap}:root{--bg-milk:#f9f7f0;--bg-milk-dark:#f1efe8;--ink:#111110;--ink-muted:#5c5b57;--border:rgba(17,17,16,0.14);--accent:#e63946;--font-display:"SF Pro Display",sans-serif;--font-body:"Plus Jakarta Sans",sans-serif;--font-mono:"JetBrains Mono",monospace} *{margin:0;padding:0;box-sizing:border-box}::selection{background:var(--ink);color:var(--bg-milk)}::-webkit-scrollbar{display:none} html{background-color:var(--bg-milk);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden} body{background-color:var(--bg-milk);overflow-x:hidden;cursor:default} .noise-overlay{position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:0.032;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")} .preloader{position:fixed;inset:0;background:var(--ink);color:var(--bg-milk);z-index:10000;display:flex;flex-direction:column;justify-content:space-between;padding:2.5rem} .preloader-top{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.08em} .preloader-counter{font-family:var(--font-display);font-size:clamp(4rem,12vw,10rem);font-weight:800;line-height:0.9;letter-spacing:-0.04em} .cursor-follower{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:999px;background:var(--ink);color:var(--bg-milk);font-family:var(--font-mono);font-size:0.7rem;font-weight:500;letter-spacing:0.05em;white-space:nowrap;transition:width 0.35s cubic-bezier(0.16,1,0.3,1),height 0.35s cubic-bezier(0.16,1,0.3,1),background-color 0.3s ease} .cursor-follower.is-active{width:auto;height:36px;padding:0 16px;background:var(--accent);color:#fff} @media(pointer:coarse){.cursor-follower{display:none}} .container{width:100%;max-width:1440px;margin:0 auto;padding:0 clamp(1.25rem,4vw,3.5rem)} header{position:fixed;top:0;left:0;width:100%;z-index:100;padding:1.5rem 0;mix-blend-mode:difference;color:#f7f6f2} .nav-inner{display:flex;justify-content:space-between;align-items:center} .brand-mark{text-decoration:none;color:inherit;display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--font-mono);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.08em} .brand-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block} .nav-links{display:flex;gap:clamp(1.25rem,3vw,2.75rem);align-items:center} .nav-link{font-family:var(--font-mono);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.06em;color:inherit;text-decoration:none;position:relative;padding:4px 0} .nav-link::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform 0.35s cubic-bezier(0.16,1,0.3,1)} .nav-link:hover::after{transform:scaleX(1);transform-origin:left} .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding-top:clamp(6.5rem,12vh,9rem);padding-bottom:2.5rem;position:relative} .hero-meta-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.05em;border-bottom:1px solid var(--border);padding-bottom:1.25rem} .status-pill{display:inline-flex;align-items:center;gap:0.5rem;color:var(--ink);font-weight:500} .pulse-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 rgba(22,163,74,0.5);animation:pulse 2s infinite} @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,0.5)} 70%{box-shadow:0 0 0 8px rgba(22,163,74,0)} 100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}} .hero-title-wrap{margin:auto 0;padding:3rem 0} .hero-kicker{font-family:var(--font-mono);font-size:clamp(0.85rem,1.2vw,1rem);color:var(--ink-muted);margin-bottom:1.25rem;display:block} .hero-title{font-family:var(--font-display);font-weight:800;font-size:clamp(3.1rem,8.8vw,8.4rem);line-height:0.94;letter-spacing:-0.045em;text-transform:uppercase;color:var(--ink)} .line-mask{overflow:hidden;display:block;padding-bottom:0.06em} .line-inner{display:block;transform:translateY(110%)} .hero-title .italic-serif{font-weight:600;color:var(--ink-muted)} .hero-bottom{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:end;border-top:1px solid var(--border);padding-top:1.75rem} .hero-desc{font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.55;color:var(--ink);max-width:48ch} .hero-actions{display:flex;justify-content:flex-end;align-items:center;gap:1.5rem} .magnetic-btn{display:inline-flex;align-items:center;gap:0.75rem;padding:1.1rem 2rem;border-radius:999px;background:var(--ink);color:var(--bg-milk);font-family:var(--font-mono);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em;text-decoration:none;border:1px solid var(--ink);transition:background 0.3s ease,color 0.3s ease;cursor:pointer} .magnetic-btn:hover{background:transparent;color:var(--ink)} .magnetic-btn .arrow{transition:transform 0.3s cubic-bezier(0.16,1,0.3,1)} .magnetic-btn:hover .arrow{transform:translate(4px,-4px)} .marquee-section{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.4rem 0;background:var(--bg-milk-dark);overflow:hidden;white-space:nowrap;display:flex} .marquee-track{display:flex;align-items:center;gap:2.5rem;will-change:transform} .marquee-item{font-family:var(--font-display);font-weight:700;font-size:clamp(1.4rem,2.6vw,2.2rem);text-transform:uppercase;letter-spacing:-0.02em;display:inline-flex;align-items:center;gap:2.5rem;color:var(--ink)} .marquee-sep{font-family:var(--font-mono);font-size:1.1rem;color:var(--accent)} section.block{padding:clamp(5rem,11vw,9.5rem)0} .section-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:clamp(3rem,6vw,5rem);gap:1.5rem;flex-wrap:wrap} .section-index{font-family:var(--font-mono);font-size:0.85rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.08em;display:block;margin-bottom:0.75rem} .section-heading{font-family:var(--font-display);font-weight:800;font-size:clamp(2.4rem,5.5vw,5rem);line-height:0.96;letter-spacing:-0.04em;text-transform:uppercase} .works-list{border-top:1px solid var(--border);position:relative} .work-row{display:grid;grid-template-columns:80px 1.6fr 1fr auto;align-items:center;gap:1.5rem;padding:clamp(1.75rem,3.2vw,2.75rem)0.5rem;border-bottom:1px solid var(--border);text-decoration:none;color:var(--ink);transition:background-color 0.35s ease,padding 0.4s cubic-bezier(0.16,1,0.3,1);position:relative} .work-row:hover{background-color:var(--bg-milk-dark);padding-left:1.5rem;padding-right:1.5rem} .work-row.is-private{cursor:default} .work-row.is-private:hover .work-arrow{transform:none;color:inherit} .work-num{font-family:var(--font-mono);font-size:0.9rem;color:var(--ink-muted)} .work-title{font-family:var(--font-display);font-weight:700;font-size:clamp(1.75rem,3.4vw,3.1rem);letter-spacing:-0.03em;line-height:1.05;transition:transform 0.4s cubic-bezier(0.16,1,0.3,1)} .work-row:hover .work-title{transform:translateX(8px)} .work-tags{font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.04em} .work-arrow{font-family:var(--font-mono);font-size:1.35rem;transition:transform 0.35s cubic-bezier(0.16,1,0.3,1),color 0.3s ease} .work-row:hover .work-arrow{transform:rotate(45deg);color:var(--accent)} .work-preview-float{position:fixed;top:0;left:0;width:340px;height:220px;pointer-events:none;z-index:50;border-radius:12px;overflow:hidden;background:var(--ink);color:var(--bg-milk);padding:1.5rem;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 48px rgba(17,17,16,0.18);opacity:0;transform:translate(-50%,-50%)scale(0.85);transition:opacity 0.3s ease,transform 0.35s cubic-bezier(0.16,1,0.3,1)} .work-preview-float.visible{opacity:1;transform:translate(-50%,-50%)scale(1)} .preview-badge{font-family:var(--font-mono);font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent)} .preview-summary{font-size:0.95rem;line-height:1.45;color:#e5e4df} .preview-metric{font-family:var(--font-mono);font-size:0.75rem;color:#9e9d97;border-top:1px solid rgba(255,255,255,0.12);padding-top:0.75rem} .about-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(2.5rem,6vw,6rem);align-items:start} .about-sticky{position:sticky;top:7rem} .about-statement{font-family:var(--font-display);font-weight:700;font-size:clamp(1.6rem,2.8vw,2.5rem);line-height:1.18;letter-spacing:-0.03em;margin-bottom:1.75rem} .about-body{font-size:1.08rem;line-height:1.75;color:var(--ink-muted);display:flex;flex-direction:column;gap:1.35rem} .about-body strong{color:var(--ink);font-weight:600} .metrics-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)} .metric-val{font-family:var(--font-display);font-weight:800;font-size:clamp(2rem,3.5vw,3rem);letter-spacing:-0.04em;line-height:1;margin-bottom:0.4rem} .metric-label{font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.05em} .stack-table{border-top:1px solid var(--border)} .stack-row{display:grid;grid-template-columns:1fr 2fr;gap:2rem;padding:2rem 0;border-bottom:1px solid var(--border);align-items:baseline} .stack-cat{font-family:var(--font-mono);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted)} .stack-items{display:flex;flex-wrap:wrap;gap:0.65rem 1.25rem;font-family:var(--font-display);font-weight:700;font-size:clamp(1.25rem,2.2vw,1.85rem);letter-spacing:-0.02em} .stack-pill{display:inline-block;transition:transform 0.25s ease,color 0.25s ease} .stack-pill:hover{transform:translateY(-3px);color:var(--accent)} .footer-block{border-top:1px solid var(--border);padding-top:clamp(5rem,10vw,8rem);padding-bottom:3rem;background:var(--bg-milk-dark)} .cta-label{font-family:var(--font-mono);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-muted);margin-bottom:1.5rem;display:block} .cta-massive{font-family:var(--font-display);font-weight:800;font-size:clamp(2.8rem,8.5vw,8rem);line-height:0.92;letter-spacing:-0.045em;text-transform:uppercase;color:var(--ink);text-decoration:none;display:inline-block;margin-bottom:3rem;transition:color 0.3s ease;cursor:pointer} .cta-massive:hover{color:var(--accent)} .footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem;padding-top:2rem;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-muted)} .social-links{display:flex;gap:1.75rem;flex-wrap:wrap} .social-links a{color:var(--ink);text-decoration:none;text-transform:uppercase;letter-spacing:0.05em;transition:color 0.25s ease} .social-links a:hover{color:var(--accent)} @media(max-width:900px){.hero-bottom,.about-grid,.stack-row{grid-template-columns:1fr} .hero-actions{justify-content:flex-start} .work-row{grid-template-columns:45px 1fr auto} .work-tags{display:none} .about-sticky{position:static} .work-preview-float{display:none !important}} .progress{display:none;position:fixed;top:0;left:0;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:10001;pointer-events:none} .char{display:inline-block;will-change:transform} .word{display:inline-block;opacity:0.14} .work-row{isolation:isolate;overflow:hidden} .work-row::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform 0.55s cubic-bezier(0.16,1,0.3,1);z-index:-1} .work-row:hover::before{transform:scaleY(1);transform-origin:top} .work-row:hover{background-color:transparent;color:var(--bg-milk)} .work-row:hover .work-num,.work-row:hover .work-tags{color:#bdbcb6} .footer-block{overflow:hidden} .mega{font-family:var(--font-display);font-weight:800;font-size:clamp(5rem,21vw,23rem);line-height:0.8;letter-spacing:-0.05em;text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px var(--ink);margin:0 0 3rem;transition:color 0.5s ease;will-change:transform;user-select:none} .mega:hover{color:var(--ink)} .foot-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1.5rem;border-top:1px solid var(--border);padding-top:1.75rem;margin-bottom:3rem} .fm-k{display:block;font-family:var(--font-mono);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);margin-bottom:0.55rem} .fm-v{display:block;font-family:var(--font-display);font-weight:700;font-size:clamp(1rem,1.5vw,1.3rem);line-height:1.25;letter-spacing:-0.01em} .mega-wrap{width:100%;padding:clamp(2rem,5vw,4rem)clamp(0.5rem,1.2vw,1.25rem)0;overflow:hidden} .mega{display:inline-block;margin:0;line-height:0.86;padding-top:0.04em;will-change:auto} .mega:hover{color:transparent} .mchar{display:inline-block;transition:color 0.35s ease} .mchar:hover{color:var(--ink)} .loop-clone{overflow:hidden}</style>
   </head>
   <body>
-    <!-- Paper Grain & Playful Custom Cursor -->
     <div class="noise-overlay"></div>
     <div class="progress" id="progress"></div>
     <div class="cursor-follower" id="cursor"></div>
 
-    <!-- Preloader -->
     <div class="preloader" id="preloader">
       <div class="preloader-top">
         <span>kenndeclouv™ — portfolio</span>
-        <!-- <span>malang, id / utc+7</span> -->
       </div>
       <div class="preloader-counter" id="preloader-count">000</div>
     </div>
 
-    <!-- Floating Project Preview Card -->
     <div class="work-preview-float" id="preview-card">
       <span class="preview-badge" id="preview-badge">SYSTEM ARCHITECTURE</span>
       <p class="preview-summary" id="preview-summary">
@@ -921,34 +132,16 @@
       <span class="preview-metric" id="preview-metric">2026 / PRODUCTION</span>
     </div>
 
-    <!-- Navigation -->
     <header>
       <div class="container nav-inner">
         <a href="#" class="brand-mark magnetic" data-cursor="HOME">
           <span>kenndeclouv™</span>
         </a>
-        <!-- <nav class="nav-links">
-          <a href="#works" class="nav-link" data-cursor="EXPLORE">Works</a>
-          <a href="#about" class="nav-link" data-cursor="READ">About</a>
-          <a href="#stack" class="nav-link" data-cursor="ARSENAL">Stack</a>
-          <a href="#contact" class="nav-link" data-cursor="SAY HI">Contact</a>
-        </nav> -->
       </div>
     </header>
 
     <main>
-      <!-- Hero Section -->
       <section class="hero container">
-        <!-- <div class="hero-meta-bar reveal-fade">
-          <div class="status-pill">
-            <span class="pulse-dot"></span>
-            <span id="hero-status"
-              >Available for select architecture &amp; dev</span
-            >
-          </div>
-          <div id="live-clock">MALANG — 00:00:00 WIB</div>
-        </div> -->
-
         <div class="hero-title-wrap">
           <span class="hero-kicker reveal-fade" id="hero-kicker"
             >// CEO @ KENNDECLOUV</span
@@ -980,13 +173,6 @@
         </div>
       </section>
 
-      <!-- Kinetic Marquee -->
-      <!-- <div class="marquee-section" id="marquee">
-        <div class="marquee-track" id="marquee-track">
-        </div>
-      </div> -->
-
-      <!-- Selected Works -->
       <section class="block container" id="works">
         <div class="section-header">
           <div>
@@ -996,49 +182,10 @@
           <span class="section-index">Hover to inspect — Click to visit</span>
         </div>
 
-        <div class="works-list" id="works-list">
-          <!-- Populated via PORTFOLIO_DATA -->
-        </div>
+        <div class="works-list" id="works-list"></div>
       </section>
-
-      <!-- About / Philosophy -->
-      <!-- <section class="block container" id="about">
-        <div class="about-grid">
-          <div class="about-sticky">
-            <span class="section-index">02 / Philosophy</span>
-            <h2 class="section-heading">Less Noise.<br />More Engine.</h2>
-          </div>
-
-          <div>
-            <p class="about-statement" id="about-lead">
-              I’m kenndeclouv—a software architect and builder who treats code
-              like a tuned inline engine: crisp throttle response, zero dead
-              weight, and built to run all night.
-            </p>
-            <div class="about-body" id="about-paragraphs">
-            </div>
-
-            <div class="metrics-strip" id="metrics-strip">
-            </div>
-          </div>
-        </div>
-      </section> -->
-
-      <!-- Stack & Capabilities -->
-      <!-- <section class="block container" id="stack">
-        <div class="section-header">
-          <div>
-            <span class="section-index">03 / Technical Arsenal</span>
-            <h2 class="section-heading">Core Stack.</h2>
-          </div>
-        </div>
-
-        <div class="stack-table" id="stack-table">
-        </div>
-      </section> -->
     </main>
 
-    <!-- Brutalist Footer / Contact -->
     <footer class="footer-block" id="contact">
       <div class="container">
         <span class="cta-label"
@@ -1052,752 +199,399 @@
           LET’S BUILD ↗
         </div>
 
-        <!-- <div class="foot-meta">
-          <div>
-            <span class="fm-k">Basecamp</span
-            ><span class="fm-v">Malang, ID<br />7.98°S 112.63°E</span>
-          </div>
-          <div>
-            <span class="fm-k">Jam lokal</span
-            ><span class="fm-v" id="foot-clock">00:00:00 WIB</span>
-          </div>
-          <div>
-            <span class="fm-k">Rute langganan</span
-            ><span class="fm-v">Malang → Surabaya<br />Arjuno Ekspres</span>
-          </div>
-          <div>
-            <span class="fm-k">Tunggangan</span
-            ><span class="fm-v">Yamaha R15 “Furin”<br />Pertamax RON 92</span>
-          </div>
-          <div>
-            <span class="fm-k">Nama lain</span
-            ><span class="fm-v">ケン / Ken /<br />kenndeclouv</span>
-          </div>
-        </div> -->
-
         <div class="footer-bottom">
           <div>
             © <span id="year"></span> kenndeclouv. Engineered in Malang.
           </div>
-          <div class="social-links" id="social-links">
-            <!-- Populated via PORTFOLIO_DATA -->
-          </div>
+          <div class="social-links" id="social-links"></div>
         </div>
       </div>
-      <!-- <div class="mega-wrap" aria-hidden="true">
-        <div class="mega" id="mega">Kenndeclouv</div>
-      </div> -->
     </footer>
 
-    <script>
-      /**
-       * =========================================================================
-       * EASY CONFIG — EDIT YOUR DATA HERE WITHOUT TOUCHING HTML OR ANIMATIONS
-       * =========================================================================
-       */
-      const PORTFOLIO_DATA = {
-        status: "Open for select systems & web architecture",
-        kicker: "// CEO @ KENNDECLOUV TECH — CREATOR OF KYTHIA",
-        email: "me@kenndeclouv.com", // Clicked on "LET'S BUILD" to copy!
-
-        marqueeItems: [
-          "SYSTEMS ARCHITECTURE",
-          "KYTHIA ECOSYSTEM",
-          "RUST & TAURI",
-          "TALL STACK",
-          "CREATIVE ENGINEERING",
-          "HIGH-THROUGHPUT BOTS",
-          "LINUX INFRASTRUCTURE",
-        ],
-
-        projects: [
-          {
-            title: "Kythia Bot",
-            tags: "Node.js • TypeScript • Redis • Sharding",
-            url: "https://kythia.moe",
-            badge: "FLAGSHIP PLATFORM",
-            summary:
-              "Modular Discord ecosystem powering 300+ communities and 135k+ users with custom V8 bytecode protection and hybrid caching.",
-            metric: "29 Addons • 405+ Commands",
-          },
-          {
-            title: "SIMTARU",
-            tags: "LARAVEL • MYSQL • RBAC • AUDIT TRAIL",
-            url: "https://lumajangkab.go.id/",
-            badge: "GOVERMENT SYSTEM",
-            summary:
-              "Spatial planning and permit application dashboard for Dinas Pekerjaan Umum dan Tata Ruang Kabupaten Lumajang covering KKPR, RDTR, and SITR workflows with role access, audit trails, and system monitoring.",
-            metric: "1,250+ APPLICATIONS • 95%+ APPROVED",
-          },
-          {
-            title: "Company ERP",
-            tags: "Laravel 13 • MySQL • Redis • Flux UI",
-            url: "",
-            badge: "INTERNAL SYSTEM",
-            summary:
-              "Management system for a company (UD Citra Maju Bersama) to manage customer data, orders, and other relevant details",
-            metric: "2000+ Customers • 250+ Orders each day",
-          },
-          {
-            title: "HRIS",
-            tags: "Laravel 12 • MySQL • RestAPI • Mobile Flutter",
-            url: "",
-            badge: "INTERNAL SYSTEM",
-            summary:
-              "An internal system (PT Arunika Prawiratama Indonesia) for managing employee attendance, tracking work hours, and handling payroll making monthly summaries faster easier.",
-            metric: "200+ Employees",
-          },
-          {
-            title: "Digital Library",
-            tags: "LARAVEL • MYSQL • WEB SYSTEM",
-            url: "https://sidigs.com",
-            badge: "INTERNAL SYSTEM",
-            summary:
-              "Digital library and operational monitoring web platform built for CV Pendekar Pendidikan Digital (SIDIGS).",
-            metric: "200+ Schools • Rp30 Jt+ Total Savings",
-          },
-          {
-            title: "Student Records System",
-            tags: "Laravel 12 • MySQL • Sneat UI",
-            url: "https://averroesinsanmulia.com",
-            badge: "EDUCATION",
-            summary:
-              "System designed to manage student data including personal information, academic records, and other relevant detail.",
-            metric: "80+ Students • 19+ Teachers",
-          },
-          {
-            title: "Imam Management System",
-            tags: "Laravel 12 • MySQL • Sneat UI",
-            url: "",
-            badge: "INTERNAL SYSTEM",
-            summary:
-              "Operations platform managing imam prayer schedules, attendance, substitute requests, mosque allocations, and student memorization tracking",
-            metric: "18 Mosques • 35 Imams",
-          },
-          {
-            title: "Kythia Suite",
-            tags: "Rust • Tauri • Nodejs",
-            url: "https://suite.kythia.moe",
-            badge: "DEVELOPER TOOLS",
-            summary:
-              "Kythia Suite is the mothership. It unifies our powerful developer tools into a single, cohesive, native experience tailored for Windows.",
-            metric: "8+ Apps • Microsoft Store",
-          },
-        ],
-
-        aboutLead:
-          "I’m kenndeclouv—a software architect and builder who treats code like a tuned machine: crisp response, zero dead weight, and engineered to run all night.",
-
-        aboutParagraphs: [
-          "As the founder and lead architect behind <strong>Kenndeclouv Tech</strong>, I spend my days designing full-stack web platforms, distributed Discord ecosystems, and native desktop tools in Rust and Tauri.",
-          "Whether I’m squeezing milliseconds out of a cold shard startup, orchestrating bare-metal Linux nodes, or crafting fluid GSAP interfaces, I care deeply about software that feels instant, intentional, and unmistakably human.",
-        ],
-
-        metrics: [
-          { value: "115K+", label: "Active Ecosystem Users" },
-          { value: "405+", label: "Modular Handlers Built" },
-          { value: "99.9%", label: "Obsession With Speed" },
-        ],
-
-        stack: [
-          {
-            category: "Frontend & Motion",
-            items: [
-              "HTML5 / CSS3",
-              "Tailwind CSS",
-              "Alpine.js",
-              "Livewire",
-              "Flux UI",
-              "GSAP",
-              "React",
-            ],
-          },
-          {
-            category: "Backend & Systems",
-            items: [
-              "Laravel 11/12",
-              "PHP 8.3+",
-              "Node.js",
-              "Bun",
-              "TypeScript",
-              "Python / FastAPI",
-            ],
-          },
-          {
-            category: "Native & Low-Level",
-            items: ["Rust", "Tauri", "Tokio", "Dart / Flutter"],
-          },
-          {
-            category: "Infra & Tooling",
-            items: [
-              "Ubuntu / AlmaLinux",
-              "Nginx",
-              "MySQL 8",
-              "Redis",
-              "Docker",
-              "Cloudflare",
-              "Self-Hosted Gitea",
-            ],
-          },
-        ],
-
-        socials: [
-          { label: "GitHub", url: "https://github.com/kenndeclouv" },
-          { label: "LinkedIn", url: "https://linkedin.com/in/kenndeclouv" },
-          { label: "Instagram", url: "https://instagram.com/kennndeclouv" },
-          //   { label: "Kythia", url: "https://kythia.moe" },
-          { label: "Discord", url: "https://dsc.gg/kythia" },
-        ],
-      };
-
-      /**
-       * =========================================================================
-       * DOM HYDRATION
-       * =========================================================================
-       */
-      //   document.getElementById("hero-status").textContent =
-      //     PORTFOLIO_DATA.status;
-      document.getElementById("hero-kicker").textContent =
-        PORTFOLIO_DATA.kicker;
-      //   document.getElementById("about-lead").textContent =
-      //     PORTFOLIO_DATA.aboutLead;
-      document.getElementById("year").textContent = new Date().getFullYear();
-
-      // Render Marquee (duplicated twice for infinite seamless scroll)
-      //   const marqueeTrack = document.getElementById("marquee-track");
-      //   const marqueeHTML = [
-      //     ...PORTFOLIO_DATA.marqueeItems,
-      //     ...PORTFOLIO_DATA.marqueeItems,
-      //   ]
-      //     .map(
-      //       (item) =>
-      //         `<span class="marquee-item">${item} <span class="marquee-sep">✦</span></span>`,
-      //     )
-      //     .join("");
-      //   marqueeTrack.innerHTML = marqueeHTML;
-
-      // Render Projects
-      const worksList = document.getElementById("works-list");
-      worksList.innerHTML = PORTFOLIO_DATA.projects
-        .map((proj, idx) => {
-          const hasLink = Boolean(proj.url);
-          const tag = hasLink
-            ? `a href="${proj.url}" target="_blank" rel="noopener"`
-            : `div role="button" tabindex="0" aria-disabled="true"`;
-          const closeTag = hasLink ? "a" : "div";
-          const cursorLabel = hasLink ? "OPEN ↗" : "INTERNAL";
-
-          return `
-        <${tag} class="work-row ${hasLink ? "is-link" : "is-private"}"
-            data-index="${idx}" data-cursor="${cursorLabel}">
-            <span class="work-num">0${idx + 1}</span>
-            <h3 class="work-title">${proj.title}</h3>
-            <span class="work-tags">${proj.tags}</span>
-            <span class="work-arrow">${hasLink ? "↗" : "•"}</span>
-        </${closeTag}>
-        `;
-        })
-        .join("");
-
-      // Render About Paragraphs & Metrics
-      //   document.getElementById("about-paragraphs").innerHTML =
-      //     PORTFOLIO_DATA.aboutParagraphs.map((p) => `<p>${p}</p>`).join("");
-
-      //   document.getElementById("metrics-strip").innerHTML =
-      //     PORTFOLIO_DATA.metrics
-      //       .map(
-      //         (m) => `
-      //     <div>
-      //       <div class="metric-val">${m.value}</div>
-      //       <div class="metric-label">${m.label}</div>
-      //     </div>
-      //   `,
-      //       )
-      //       .join("");
-
-      // Render Stack
-      //   document.getElementById("stack-table").innerHTML = PORTFOLIO_DATA.stack
-      //     .map(
-      //       (row) => `
-      //     <div class="stack-row">
-      //       <div class="stack-cat">${row.category}</div>
-      //       <div class="stack-items">
-      //         ${row.items.map((tech) => `<span class="stack-pill">${tech}</span>`).join("")}
-      //       </div>
-      //     </div>
-      //   `,
-      //     )
-      //     .join("");
-
-      // Render Socials
-      document.getElementById("social-links").innerHTML = PORTFOLIO_DATA.socials
-        .map(
-          (s) =>
-            `<a href="${s.url}" target="_blank" rel="noopener" data-cursor="VISIT">${s.label}</a>`,
-        )
-        .join("");
-
-      // Live Malang Clock (WIB / UTC+7)
-      //   function updateClock() {
-      //     const now = new Date();
-      //     const options = {
-      //       timeZone: "Asia/Jakarta",
-      //       hour: "2-digit",
-      //       minute: "2-digit",
-      //       second: "2-digit",
-      //       hour12: false,
-      //     };
-      //     document.getElementById("live-clock").textContent =
-      //       `MALANG — ${now.toLocaleTimeString("en-GB", options)} WIB`;
-      //   }
-      //   updateClock();
-      //   setInterval(updateClock, 1000);
-
-      /**
-       * =========================================================================
-       * LENIS SMOOTH SCROLL + GSAP AWWWARDS CHOREOGRAPHY
-       * =========================================================================
-       */
-      gsap.registerPlugin(ScrollTrigger);
-
-      const lenis = new Lenis({
-        lerp: 0.08, // makin kecil = makin "lemes"
-        smoothWheel: true,
-        infinite: true, // loop dua arah, momentum tetap jalan
-        syncTouch: true, // wajib biar infinite jalan di layar sentuh
-      });
-
-      // Handle semua anchor link (#works, #about, dll) lewat Lenis biar mulus & gak nabrak
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", (e) => {
-          const targetId = anchor.getAttribute("href");
-          if (targetId === "#") {
-            e.preventDefault();
-            lenis.scrollTo(0, { duration: 1.2 });
-            return;
-          }
-
-          const targetEl = document.querySelector(targetId);
-          if (targetEl) {
-            e.preventDefault();
-            lenis.scrollTo(targetEl, {
-              offset: -40, // jarak aman dari header atas
-              duration: 1.3,
-              easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            });
-          }
-        });
-      });
-
-      lenis.on("scroll", ScrollTrigger.update);
-
-      // INFINITE LOOP: Lenis yang bungkus posisi scroll (modulo), hero kloning
-      // di bawah footer bikin ujung bawah & atas identik, jadi tanpa lompatan.
-      ScrollTrigger.addEventListener("refresh", () => {
-        const c = document.querySelector(".loop-clone");
-        loopAt = c ? c.offsetTop : 0;
-      });
-      function makeLoopClone() {
-        const hero = document.querySelector(".hero");
-        if (!hero || document.querySelector(".loop-clone")) return;
-        const clone = hero.cloneNode(true);
-        clone.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
-        clone
-          .querySelectorAll("[style]")
-          .forEach((e) => e.removeAttribute("style"));
-        clone
-          .querySelectorAll(".line-inner")
-          .forEach((e) => (e.style.transform = "none"));
-        clone.querySelectorAll("a").forEach((a) =>
-          a.addEventListener("click", (e) => {
-            e.preventDefault();
-            lenis.scrollTo(a.getAttribute("href"), {
-              offset: -40,
-              duration: 1.3,
-            });
-          }),
-        );
-        const wrap = document.createElement("div");
-        wrap.className = "loop-clone";
-        wrap.setAttribute("aria-hidden", "true");
-        wrap.setAttribute("inert", "");
-        // tinggi kloning = tinggi layar persis, supaya batas scroll pas dengan titik sambung
-        wrap.style.height = window.innerHeight + "px";
-        window.addEventListener("resize", () => {
-          wrap.style.height = window.innerHeight + "px";
-        });
-        wrap.appendChild(clone);
-        document.querySelector("footer").after(wrap);
-        ScrollTrigger.refresh();
-      }
-      gsap.ticker.add((time) => {
-        lenis.raf(time * 1000);
-      });
-      gsap.ticker.lagSmoothing(0);
-
-      let loopAt = 0; // posisi scroll tempat hero kloning berada
-      // ---- WOW: split karakter hero + lengkungan preloader ----
-      (function splitChars(n) {
-        [...n.childNodes].forEach((c) => {
-          if (c.nodeType === 3) {
-            const f = document.createDocumentFragment();
-            [...c.textContent].forEach((ch) => {
-              if (ch === " " || ch === "\n") {
-                f.appendChild(document.createTextNode(" "));
-                return;
-              }
-              const sp = document.createElement("span");
-              sp.className = "char";
-              sp.textContent = ch;
-              f.appendChild(sp);
-            });
-            c.replaceWith(f);
-          } else if (c.nodeType === 1) splitChars(c);
-        });
-      })(document.getElementById("hero-headline"));
-      gsap.set("#preloader", {
-        borderBottomLeftRadius: "50% 0px",
-        borderBottomRightRadius: "50% 0px",
-      });
-
-      // Preloader Sequence -> Hero Entrance
-      const counterEl = document.getElementById("preloader-count");
-      const countObj = { val: 0 };
-
-      const masterTl = gsap.timeline();
-      masterTl
-        .to(countObj, {
-          val: 100,
-          duration: 1.35,
-          ease: "power3.inOut",
-          onUpdate: () => {
-            counterEl.textContent = String(Math.floor(countObj.val)).padStart(
-              3,
-              "0",
-            );
-          },
-        })
-        .to("#preloader", {
-          yPercent: -100,
-          borderBottomLeftRadius: "50% 180px",
-          borderBottomRightRadius: "50% 180px",
-          duration: 1,
-          ease: "power4.inOut",
-        })
-        .set(".line-inner", { y: 0 }, "-=0.5")
-        .from(
-          ".hero-title .char",
-          {
-            yPercent: 130,
-            rotate: 7,
-            duration: 1.15,
-            stagger: 0.022,
-            ease: "expo.out",
-          },
-          "<",
-        )
-        .from(
-          ".reveal-fade",
-          {
-            y: 22,
-            opacity: 0,
-            duration: 0.85,
-            stagger: 0.1,
-            ease: "power3.out",
-          },
-          "-=0.7",
-        )
-        .call(makeLoopClone);
-
-      // Infinite Kinetic Marquee + Scroll Velocity Boost
-      //   const marqueeTween = gsap.to(marqueeTrack, {
-      //     xPercent: -50,
-      //     repeat: -1,
-      //     duration: 22,
-      //     ease: "none",
-      //   });
-
-      //   ScrollTrigger.create({
-      //     trigger: document.body,
-      //     onUpdate: (self) => {
-      //       const velocity = Math.abs(lenis.velocity) * 60;
-      //       const speedBoost = 1 + Math.min(velocity / 600, 3.5);
-      //       gsap.to(marqueeTween, {
-      //         timeScale: speedBoost,
-      //         duration: 0.3,
-      //         overwrite: true,
-      //       });
-      //       gsap.to(marqueeTween, { timeScale: 1, duration: 0.8, delay: 0.15 });
-      //     },
-      //   });
-
-      // Scroll Reveals for Works, About, and Stack
-      gsap.from(".work-row", {
-        scrollTrigger: {
-          trigger: ".works-list",
-          start: "top 82%",
-        },
-        y: 35,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: "power3.out",
-      });
-
-      gsap.from(".stack-row", {
-        scrollTrigger: {
-          trigger: ".stack-table",
-          start: "top 82%",
-        },
-        y: 28,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.09,
-        ease: "power3.out",
-      });
-
-      // Subtle Parallax on Hero Title while scrolling down
-      gsap.to(".hero-title-wrap", {
-        scrollTrigger: {
-          trigger: ".hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-        y: 90,
-        opacity: 0.35,
-        ease: "none",
-      });
-
-      /**
-       * =========================================================================
-       * PLAYFUL MICRO-INTERACTIONS (CURSOR, MAGNETIC PULL, FLOATING PREVIEW)
-       * =========================================================================
-       */
-      // ---- WOW: efek tambahan ----
-      gsap.to("#progress", {
-        scaleX: 1,
-        ease: "none",
-        scrollTrigger: {
-          start: 0,
-          end: () => loopAt || ScrollTrigger.maxScroll(window),
-          scrub: 0.2,
-          invalidateOnRefresh: true,
-        },
-      });
-
-      // huruf hero melompat saat di-hover
-      document.querySelectorAll(".hero-title .char").forEach((c) => {
-        c.addEventListener("mouseenter", () => {
-          gsap.fromTo(
-            c,
-            { yPercent: 0 },
-            {
-              yPercent: -16,
-              duration: 0.22,
-              yoyo: true,
-              repeat: 1,
-              ease: "power2.out",
-            },
-          );
-        });
-      });
-
-      // kalimat "about" menyala kata demi kata mengikuti scroll
-      //   const lead = document.getElementById("about-lead");
-      //   lead.innerHTML = lead.textContent
-      //     .trim()
-      //     .split(" ")
-      //     .map((w) => `<span class="word">${w}</span>`)
-      //     .join(" ");
-
-      //   gsap.to(".word", {
-      //     opacity: 1,
-      //     stagger: 0.12,
-      //     ease: "none",
-      //     scrollTrigger: {
-      //       trigger: lead,
-      //       start: "top 82%",
-      //       end: "bottom 50%",
-      //       scrub: true,
-      //     },
-      //   });
-
-      // angka metrik menghitung naik
-      document.querySelectorAll(".metric-val").forEach((el) => {
-        const m = el.textContent.match(/^([\d.]+)(.*)$/);
-        if (!m) return;
-        const t = parseFloat(m[1]),
-          d = m[1].includes(".") ? 1 : 0,
-          o = { v: 0 };
-        el.textContent = (0).toFixed(d) + m[2];
-        gsap.to(o, {
-          v: t,
-          duration: 1.9,
-          ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 92%" },
-          onUpdate: () => {
-            el.textContent = o.v.toFixed(d) + m[2];
-          },
-        });
-      });
-
-      // judul section naik dengan sedikit miring
-      gsap.utils.toArray(".section-heading").forEach((h) => {
-        gsap.from(h, {
-          y: 70,
-          opacity: 0,
-          skewY: 4,
-          duration: 1.1,
-          ease: "expo.out",
-          scrollTrigger: { trigger: h, start: "top 90%" },
-        });
-      });
-
-      // KENNDECLOUV: pecah huruf, pas selebar layar, naik berurutan
-      //   const mega = document.getElementById("mega");
-      //   mega.innerHTML = [...mega.textContent.trim()]
-      //     .map((c) => `<span class="mchar">${c}</span>`)
-      //     .join("");
-      //   const fitMega = () => {
-      //     const p = mega.parentElement,
-      //       cs = getComputedStyle(p);
-      //     const avail =
-      //       p.clientWidth -
-      //       parseFloat(cs.paddingLeft) -
-      //       parseFloat(cs.paddingRight);
-      //     mega.style.fontSize = "100px";
-      //     mega.style.fontSize =
-      //       ((100 * avail) / mega.getBoundingClientRect().width) * 0.99 + "px";
-      //   };
-      //   fitMega();
-      //   window.addEventListener("resize", fitMega);
-      //   if (document.fonts && document.fonts.ready)
-      //     document.fonts.ready.then(() => {
-      //       fitMega();
-      //       ScrollTrigger.refresh();
-      //     });
-      //   gsap.from(".mchar", {
-      //     yPercent: 105,
-      //     duration: 1.2,
-      //     stagger: 0.05,
-      //     ease: "expo.out",
-      //     scrollTrigger: { trigger: mega, start: "top 98%" },
-      //   });
-
-      // jam Malang di footer
-      //   const fc = document.getElementById("foot-clock");
-      //   const tick = () => {
-      //     fc.textContent =
-      //       new Date().toLocaleTimeString("en-GB", {
-      //         timeZone: "Asia/Jakarta",
-      //         hour12: false,
-      //       }) + " WIB";
-      //   };
-      //   tick();
-      //   setInterval(tick, 1000);
-
-      const cursor = document.getElementById("cursor");
-      const previewCard = document.getElementById("preview-card");
-      const previewBadge = document.getElementById("preview-badge");
-      const previewSummary = document.getElementById("preview-summary");
-      const previewMetric = document.getElementById("preview-metric");
-
-      const xTo = gsap.quickTo(cursor, "left", {
-        duration: 0.22,
-        ease: "power3",
-      });
-      const yTo = gsap.quickTo(cursor, "top", {
-        duration: 0.22,
-        ease: "power3",
-      });
-
-      const cardXTo = gsap.quickTo(previewCard, "left", {
-        duration: 0.45,
-        ease: "power3",
-      });
-      const cardYTo = gsap.quickTo(previewCard, "top", {
-        duration: 0.45,
-        ease: "power3",
-      });
-
-      window.addEventListener("mousemove", (e) => {
-        xTo(e.clientX);
-        yTo(e.clientY);
-        cardXTo(e.clientX + 190);
-        cardYTo(e.clientY - 40);
-      });
-
-      // Contextual Cursor Labels
-      document.querySelectorAll("[data-cursor]").forEach((el) => {
-        el.addEventListener("mouseenter", () => {
-          cursor.textContent = el.getAttribute("data-cursor");
-          cursor.classList.add("is-active");
-        });
-        el.addEventListener("mouseleave", () => {
-          cursor.textContent = "";
-          cursor.classList.remove("is-active");
-        });
-      });
-
-      // Floating Project Preview Card Trigger
-      document.querySelectorAll(".work-row").forEach((row) => {
-        row.addEventListener("mouseenter", () => {
-          const idx = row.getAttribute("data-index");
-          const data = PORTFOLIO_DATA.projects[idx];
-          previewBadge.textContent = data.badge;
-          previewSummary.textContent = data.summary;
-          previewMetric.textContent = data.metric;
-          previewCard.classList.add("visible");
-        });
-        row.addEventListener("mouseleave", () => {
-          previewCard.classList.remove("visible");
-        });
-      });
-
-      // Magnetic Pull Effect on Buttons & CTA
-      document.querySelectorAll(".magnetic").forEach((el) => {
-        el.addEventListener("mousemove", (e) => {
-          const rect = el.getBoundingClientRect();
-          const relX = e.clientX - rect.left - rect.width / 2;
-          const relY = e.clientY - rect.top - rect.height / 2;
-          gsap.to(el, {
-            x: relX * 0.28,
-            y: relY * 0.28,
-            duration: 0.35,
-            ease: "power2.out",
-          });
-        });
-
-        el.addEventListener("mouseleave", () => {
-          gsap.to(el, {
-            x: 0,
-            y: 0,
-            duration: 0.6,
-            ease: "elastic.out(1, 0.4)",
-          });
-        });
-      });
-
-      // Playful Click-to-Copy Email on Massive Footer CTA
-      const copyBtn = document.getElementById("copy-email-btn");
-      copyBtn.addEventListener("click", () => {
-        navigator.clipboard.writeText(PORTFOLIO_DATA.email);
-        const originalText = copyBtn.textContent;
-        copyBtn.textContent = "EMAIL COPIED ✓";
-        cursor.textContent = "COPIED!";
-
-        gsap.fromTo(
-          copyBtn,
-          { scale: 0.96 },
-          { scale: 1, duration: 0.4, ease: "back.out(2)" },
-        );
-
-        setTimeout(() => {
-          copyBtn.textContent = originalText;
-          cursor.textContent = "COPY EMAIL";
-        }, 2200);
-      });
-    </script>
+    <script>document.addEventListener("DOMContentLoaded", () => {
+const PORTFOLIO_DATA = {
+kicker: "// CEO @ KENNDECLOUV TECH — CREATOR OF KYTHIA",
+email: "me@kenndeclouv.com",
+projects: [
+{
+title: "Kythia Bot",
+tags: "Node.js • TypeScript • Redis • Sharding",
+url: "https://kythia.moe",
+badge: "FLAGSHIP PLATFORM",
+summary:
+"Modular Discord ecosystem powering 300+ communities and 135k+ users with custom V8 bytecode protection and hybrid caching.",
+metric: "29 Addons • 405+ Commands",
+},
+{
+title: "SIMTARU",
+tags: "LARAVEL • MYSQL • RBAC • AUDIT TRAIL",
+url: "https://lumajangkab.go.id/",
+badge: "GOVERNMENT SYSTEM",
+summary:
+"Spatial planning and permit application dashboard for Dinas Pekerjaan Umum dan Tata Ruang Kabupaten Lumajang covering KKPR, RDTR, and SITR workflows with role access, audit trails, and system monitoring.",
+metric: "1,250+ APPLICATIONS • 95%+ APPROVED",
+},
+{
+title: "Company ERP",
+tags: "Laravel 13 • MySQL • Redis • Flux UI",
+url: "",
+badge: "INTERNAL SYSTEM",
+summary:
+"Management system for a company (UD Citra Maju Bersama) to manage customer data, orders, and other relevant details",
+metric: "2000+ Customers • 250+ Orders each day",
+},
+{
+title: "HRIS",
+tags: "Laravel 12 • MySQL • RestAPI • Mobile Flutter",
+url: "",
+badge: "INTERNAL SYSTEM",
+summary:
+"An internal system (PT Arunika Prawiratama Indonesia) for managing employee attendance, tracking work hours, and handling payroll making monthly summaries faster and easier.",
+metric: "200+ Employees",
+},
+{
+title: "Digital Library",
+tags: "LARAVEL • MYSQL • WEB SYSTEM",
+url: "https://sidigs.com",
+badge: "INTERNAL SYSTEM",
+summary:
+"Digital library and operational monitoring web platform built for CV Pendekar Pendidikan Digital (SIDIGS).",
+metric: "200+ Schools • Rp30 Jt+ Total Savings",
+},
+{
+title: "Student Records System",
+tags: "Laravel 12 • MySQL • Sneat UI",
+url: "https://averroesinsanmulia.com",
+badge: "EDUCATION",
+summary:
+"System designed to manage student data including personal information, academic records, and other relevant detail.",
+metric: "80+ Students • 19+ Teachers",
+},
+{
+title: "Imam Management System",
+tags: "Laravel 12 • MySQL • Sneat UI",
+url: "",
+badge: "INTERNAL SYSTEM",
+summary:
+"Operations platform managing imam prayer schedules, attendance, substitute requests, mosque allocations, and student memorization tracking",
+metric: "18 Mosques • 35 Imams",
+},
+{
+title: "Kythia Suite",
+tags: "Rust • Tauri • Nodejs",
+url: "https://suite.kythia.moe",
+badge: "DEVELOPER TOOLS",
+summary:
+"Kythia Suite is the mothership. It unifies our powerful developer tools into a single, cohesive, native experience tailored for Windows.",
+metric: "8+ Apps • Microsoft Store",
+},
+],
+socials: [
+{ label: "GitHub", url: "https://github.com/kenndeclouv" },
+{ label: "LinkedIn", url: "https://linkedin.com/in/kenndeclouv" },
+{ label: "Instagram", url: "https://instagram.com/kennndeclouv" },
+{ label: "Discord", url: "https://dsc.gg/kythia" },
+],
+};
+document.getElementById("hero-kicker").textContent =
+PORTFOLIO_DATA.kicker;
+document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("works-list").innerHTML =
+PORTFOLIO_DATA.projects
+.map((proj, idx) => {
+const hasLink = Boolean(proj.url);
+const tag = hasLink
+? `a href="${proj.url}" target="_blank" rel="noopener"`
+: `div role="button" tabindex="0" aria-disabled="true"`;
+const closeTag = hasLink ? "a" : "div";
+const cursorLabel = hasLink ? "OPEN ↗" : "INTERNAL";
+return `<${tag} class="work-row ${hasLink ? "is-link" : "is-private"}" data-index="${idx}" data-cursor="${cursorLabel}"><span class="work-num">0${idx + 1}</span><h3 class="work-title">${proj.title}</h3><span class="work-tags">${proj.tags}</span><span class="work-arrow">${hasLink ? "↗" : "•"}</span></${closeTag}>`;
+})
+.join("");
+document.getElementById("social-links").innerHTML =
+PORTFOLIO_DATA.socials
+.map(
+(s) =>
+`<a href="${s.url}" target="_blank" rel="noopener" data-cursor="VISIT">${s.label}</a>`,
+)
+.join("");
+gsap.registerPlugin(ScrollTrigger);
+const lenis = new Lenis({
+lerp: 0.08,
+smoothWheel: true,
+infinite: true,
+syncTouch: true,
+});
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+anchor.addEventListener("click", (e) => {
+const targetId = anchor.getAttribute("href");
+if (targetId === "#") {
+e.preventDefault();
+lenis.scrollTo(0, { duration: 1.2 });
+return;
+}
+const targetEl = document.querySelector(targetId);
+if (targetEl) {
+e.preventDefault();
+lenis.scrollTo(targetEl, {
+offset: -40,
+duration: 1.3,
+easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+});
+}
+});
+});
+lenis.on("scroll", ScrollTrigger.update);
+let loopAt = 0;
+ScrollTrigger.addEventListener("refresh", () => {
+const c = document.querySelector(".loop-clone");
+loopAt = c ? c.offsetTop : 0;
+});
+function makeLoopClone() {
+const hero = document.querySelector(".hero");
+if (!hero || document.querySelector(".loop-clone")) return;
+const clone = hero.cloneNode(true);
+clone.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
+clone
+.querySelectorAll("[style]")
+.forEach((e) => e.removeAttribute("style"));
+clone
+.querySelectorAll(".line-inner")
+.forEach((e) => (e.style.transform = "none"));
+clone.querySelectorAll("a").forEach((a) =>
+a.addEventListener("click", (e) => {
+e.preventDefault();
+lenis.scrollTo(a.getAttribute("href"), {
+offset: -40,
+duration: 1.3,
+});
+}),
+);
+const wrap = document.createElement("div");
+wrap.className = "loop-clone";
+wrap.setAttribute("aria-hidden", "true");
+wrap.setAttribute("inert", "");
+wrap.style.height = window.innerHeight + "px";
+window.addEventListener("resize", () => {
+wrap.style.height = window.innerHeight + "px";
+});
+wrap.appendChild(clone);
+document.querySelector("footer").after(wrap);
+ScrollTrigger.refresh();
+}
+gsap.ticker.add((time) => {
+lenis.raf(time * 1000);
+});
+gsap.ticker.lagSmoothing(0);
+(function splitChars(n) {
+[...n.childNodes].forEach((c) => {
+if (c.nodeType === 3) {
+const f = document.createDocumentFragment();
+[...c.textContent].forEach((ch) => {
+if (ch === " " || ch === "\n") {
+f.appendChild(document.createTextNode(" "));
+return;
+}
+const sp = document.createElement("span");
+sp.className = "char";
+sp.textContent = ch;
+f.appendChild(sp);
+});
+c.replaceWith(f);
+} else if (c.nodeType === 1) splitChars(c);
+});
+})(document.getElementById("hero-headline"));
+gsap.set("#preloader", {
+borderBottomLeftRadius: "50% 0px",
+borderBottomRightRadius: "50% 0px",
+});
+const counterEl = document.getElementById("preloader-count");
+const countObj = { val: 0 };
+gsap
+.timeline()
+.to(countObj, {
+val: 100,
+duration: 1.35,
+ease: "power3.inOut",
+onUpdate: () => {
+counterEl.textContent = String(Math.floor(countObj.val)).padStart(
+3,
+"0",
+);
+},
+})
+.to("#preloader", {
+yPercent: -100,
+borderBottomLeftRadius: "50% 180px",
+borderBottomRightRadius: "50% 180px",
+duration: 1,
+ease: "power4.inOut",
+})
+.set(".line-inner", { y: 0 }, "-=0.5")
+.from(
+".hero-title .char",
+{
+yPercent: 130,
+rotate: 7,
+duration: 1.15,
+stagger: 0.022,
+ease: "expo.out",
+},
+"<",
+)
+.from(
+".reveal-fade",
+{
+y: 22,
+opacity: 0,
+duration: 0.85,
+stagger: 0.1,
+ease: "power3.out",
+},
+"-=0.7",
+)
+.call(makeLoopClone);
+gsap.from(".work-row", {
+scrollTrigger: {
+trigger: ".works-list",
+start: "top 82%",
+},
+y: 35,
+opacity: 0,
+duration: 0.8,
+stagger: 0.1,
+ease: "power3.out",
+});
+gsap.to(".hero-title-wrap", {
+scrollTrigger: {
+trigger: ".hero",
+start: "top top",
+end: "bottom top",
+scrub: true,
+},
+y: 90,
+opacity: 0.35,
+ease: "none",
+});
+gsap.to("#progress", {
+scaleX: 1,
+ease: "none",
+scrollTrigger: {
+start: 0,
+end: () => loopAt || ScrollTrigger.maxScroll(window),
+scrub: 0.2,
+invalidateOnRefresh: true,
+},
+});
+document.querySelectorAll(".hero-title .char").forEach((c) => {
+c.addEventListener("mouseenter", () => {
+gsap.fromTo(
+c,
+{ yPercent: 0 },
+{
+yPercent: -16,
+duration: 0.22,
+yoyo: true,
+repeat: 1,
+ease: "power2.out",
+},
+);
+});
+});
+gsap.utils.toArray(".section-heading").forEach((h) => {
+gsap.from(h, {
+y: 70,
+opacity: 0,
+skewY: 4,
+duration: 1.1,
+ease: "expo.out",
+scrollTrigger: { trigger: h, start: "top 90%" },
+});
+});
+const cursor = document.getElementById("cursor");
+const previewCard = document.getElementById("preview-card");
+const previewBadge = document.getElementById("preview-badge");
+const previewSummary = document.getElementById("preview-summary");
+const previewMetric = document.getElementById("preview-metric");
+const xTo = gsap.quickTo(cursor, "left", {
+duration: 0.22,
+ease: "power3",
+});
+const yTo = gsap.quickTo(cursor, "top", {
+duration: 0.22,
+ease: "power3",
+});
+const cardXTo = gsap.quickTo(previewCard, "left", {
+duration: 0.45,
+ease: "power3",
+});
+const cardYTo = gsap.quickTo(previewCard, "top", {
+duration: 0.45,
+ease: "power3",
+});
+window.addEventListener("mousemove", (e) => {
+xTo(e.clientX);
+yTo(e.clientY);
+cardXTo(e.clientX + 190);
+cardYTo(e.clientY - 40);
+});
+document.querySelectorAll("[data-cursor]").forEach((el) => {
+el.addEventListener("mouseenter", () => {
+cursor.textContent = el.getAttribute("data-cursor");
+cursor.classList.add("is-active");
+});
+el.addEventListener("mouseleave", () => {
+cursor.textContent = "";
+cursor.classList.remove("is-active");
+});
+});
+document.querySelectorAll(".work-row").forEach((row) => {
+row.addEventListener("mouseenter", () => {
+const data = PORTFOLIO_DATA.projects[row.getAttribute("data-index")];
+previewBadge.textContent = data.badge;
+previewSummary.textContent = data.summary;
+previewMetric.textContent = data.metric;
+previewCard.classList.add("visible");
+});
+row.addEventListener("mouseleave", () => {
+previewCard.classList.remove("visible");
+});
+});
+document.querySelectorAll(".magnetic").forEach((el) => {
+el.addEventListener("mousemove", (e) => {
+const rect = el.getBoundingClientRect();
+gsap.to(el, {
+x: (e.clientX - rect.left - rect.width / 2) * 0.28,
+y: (e.clientY - rect.top - rect.height / 2) * 0.28,
+duration: 0.35,
+ease: "power2.out",
+});
+});
+el.addEventListener("mouseleave", () => {
+gsap.to(el, {
+x: 0,
+y: 0,
+duration: 0.6,
+ease: "elastic.out(1, 0.4)",
+});
+});
+});
+const copyBtn = document.getElementById("copy-email-btn");
+copyBtn.addEventListener("click", () => {
+navigator.clipboard.writeText(PORTFOLIO_DATA.email);
+const originalText = copyBtn.textContent;
+copyBtn.textContent = "EMAIL COPIED ✓";
+cursor.textContent = "COPIED!";
+gsap.fromTo(
+copyBtn,
+{ scale: 0.96 },
+{ scale: 1, duration: 0.4, ease: "back.out(2)" },
+);
+setTimeout(() => {
+copyBtn.textContent = originalText;
+cursor.textContent = "COPY EMAIL";
+}, 2200);
+});
+});</script>
   </body>
 </html>
